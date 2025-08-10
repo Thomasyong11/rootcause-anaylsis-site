@@ -1,0 +1,128 @@
+Build a modern Web3-styled React/Next.js site with Tailwind CSS. Add a dark/light mode toggle, fully responsive layout, glassmorphism cards and subtle animations.
+
+Brand
+Business name: RootCauseAnalyzers
+
+Tagline: Practical Data Analytics for Small Businesses
+
+Colour palette (from A2):
+
+Sky Blue (primary)
+
+Black (wordmark / headings)
+
+Gray (supporting text)
+
+White (background)
+
+Tailwind mapping: use sky-600 for Sky Blue, neutral-900 for Black, gray-600 for Gray, and white for background.
+
+Logo description/style (from A2):
+
+Wordmark: “RootCauseAnalyzers” in Oswald (bold, clear).
+
+Pictorial: Magnifying glass + graph to represent search → analyze → insight.
+
+Combination: Pictorial mark with wordmark beneath.
+
+Products/Services (from A2):
+
+Business Goals & KPI Definition (hourly)
+
+Custom Dashboards with Power BI / Looker Studio (project-based)
+
+Monthly Insights Report with actions (subscription)
+
+Target audience (from A2): SMBs in Ontario/Canada—retail shops, cafés, gyms/spas, and local service businesses that have data (Excel, POS, web) but lack clear insights.
+
+Brand tone/voice: Clear, practical, reassuring, no fluff. Friendly but straight to the point.
+
+Global UI
+Sticky navigation bar: Home, About, Services, Blog, Contact.
+
+Footer: contact info, quick links, copyright.
+
+Trust indicators: clear pricing models (hourly / project / subscription), plain-language explanations, outcome-focused copy (actionable insights, simple dashboards, monthly reporting).
+
+Homepage
+Headline: “Turn Your Business Data into Clear Next Steps”
+
+Sub-headline: “We help small businesses define KPIs, build simple dashboards, and get monthly insights you can act on.”
+
+Primary CTA: “Book a Free Consult”
+
+Secondary CTA: “See Our Services”
+
+Three short trust cards: Simple Setup, Actionable KPIs, No Jargon.
+
+About
+Use this summary, in brand voice:
+
+RootCauseAnalyzers helps small and mid-sized businesses make sense of their data. We start by defining the right KPIs, then build clean dashboards, and follow up with monthly insights so owners can act with confidence. The focus is clarity, not complexity.
+
+Services
+Populate from A2 (each with a short description, outcomes, and “Book a Consult” button):
+
+Business Goals & KPI Definition (Hourly) – short discovery, align goals to KPIs, prioritize what to measure.
+
+Custom Dashboards (Project-Based) – visuals in Power BI/Looker Studio; filters, trends, and how-to guidance.
+
+Monthly Insights Report (Subscription) – brief monthly summary, what changed, and 2–3 recommended actions.
+
+Blog
+Create a Blog page and include this starter post:
+
+Title: Start with KPIs, Not Tools: A Simple Analytics Path for Small Businesses
+Author: RootCauseAnalyzers
+Date: Use build date.
+
+Body:
+
+Most small businesses already collect data—sales in Excel, website visits, POS exports—but still feel stuck. The problem usually isn’t “not enough data.” It’s not knowing what to measure.
+
+A simple way to get unstuck is to start with KPIs (Key Performance Indicators). Ask: What outcome am I trying to improve right now? For a café, that might be repeat customers. For a gym, it might be active memberships. Once you name the goal, you can pick 2–4 KPIs that show movement toward that goal.
+
+After KPIs are clear, build a clean dashboard. Keep it simple: one page, readable charts, filters for date and category. If you can’t explain a chart in one sentence, it’s too busy.
+
+Finally, add a monthly insights routine. Compare this month to last month, write down what changed, and list 2–3 actions. This short loop—KPIs → dashboard → monthly insights—beats complicated tools every time because it stays focused on outcomes, not noise.
+
+If you want help setting this up, we can define your KPIs, build the dashboard, and deliver a short monthly report with clear next steps.
+
+Content
+If A5 Part 2 publishable content is provided, feature it on Home and as a Blog post.
+
+If not provided, add a small “Getting Started” sidebar on the Blog with a 3-step checklist: Define KPIs → Build Dashboard → Review Monthly.
+
+Branding
+Apply the A2 palette exactly (Sky Blue/Black/Gray/White) using the Tailwind mapping above.
+
+Implement the Oswald wordmark and the magnifying glass + graph pictorial logo (SVG preferred). Use logo in navbar and footer.
+
+Keep copy concise and practical in the brand tone.
+
+SEO & Accessibility
+Meta title/description, Open Graph tags, sitemap, robots.txt.
+
+Semantic HTML, alt text for icons/graphics, visible focus states, and sufficient color contrast.
+
+Optimize for mobile and desktop.
+
+Pages & Routing
+/ (Home)
+
+/about
+
+/services
+
+/blog (with the starter post above)
+
+/contact (simple form with client-side validation)
+
+Tech
+Next.js (App Router)
+
+Tailwind CSS
+
+TypeScript (preferred)
+
+Framer Motion for subtle animations (client components only)

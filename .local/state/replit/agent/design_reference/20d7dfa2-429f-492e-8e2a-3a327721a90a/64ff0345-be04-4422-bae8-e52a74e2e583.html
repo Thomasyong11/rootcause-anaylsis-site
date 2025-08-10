@@ -1,0 +1,852 @@
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RootCauseAnalyzers - Practical Data Analytics for Small Businesses</title>
+    <meta name="description" content="Turn your business data into clear next steps. We help small businesses define KPIs, build simple dashboards, and get monthly insights you can act on.">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://rootcauseanalyzers.com/">
+    <meta property="og:title" content="RootCauseAnalyzers - Practical Data Analytics for Small Businesses">
+    <meta property="og:description" content="Turn your business data into clear next steps. We help small businesses define KPIs, build simple dashboards, and get monthly insights you can act on.">
+    <meta property="og:image" content="https://rootcauseanalyzers.com/og-image.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://rootcauseanalyzers.com/">
+    <meta property="twitter:title" content="RootCauseAnalyzers - Practical Data Analytics for Small Businesses">
+    <meta property="twitter:description" content="Turn your business data into clear next steps. We help small businesses define KPIs, build simple dashboards, and get monthly insights you can act on.">
+    <meta property="twitter:image" content="https://rootcauseanalyzers.com/og-image.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'oswald': ['Oswald', 'sans-serif'],
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.6s ease-out',
+                        'slide-up': 'slideUp 0.8s ease-out',
+                        'scale-in': 'scaleIn 0.5s ease-out',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        scaleIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.95)' },
+                            '100%': { opacity: '1', transform: 'scale(1)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    
+    <style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .dark .glass-card {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+        }
+        
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .dark .glass-nav {
+            background: rgba(15, 23, 42, 0.8);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #0284c7, #0ea5e9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .dark .hover-lift:hover {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body class="font-inter bg-white dark:bg-slate-900 text-neutral-900 dark:text-white transition-colors duration-300">
+
+    <!-- Navigation -->
+    <nav class="glass-nav fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <!-- Logo SVG: Magnifying glass + graph -->
+                    <div class="w-10 h-10 flex items-center justify-center">
+                        <svg viewBox="0 0 40 40" class="w-8 h-8 text-sky-600" fill="currentColor">
+                            <!-- Magnifying glass handle -->
+                            <circle cx="16" cy="16" r="8" stroke="currentColor" stroke-width="2" fill="none"/>
+                            <path d="m21.5 21.5 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <!-- Graph inside magnifying glass -->
+                            <path d="M12 18 L14 16 L16 17 L18 14" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="12" cy="18" r="1" fill="currentColor"/>
+                            <circle cx="14" cy="16" r="1" fill="currentColor"/>
+                            <circle cx="16" cy="17" r="1" fill="currentColor"/>
+                            <circle cx="18" cy="14" r="1" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <div class="font-oswald font-bold text-xl text-neutral-900 dark:text-white">
+                        RootCauseAnalyzers
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-gray-600 dark:text-gray-300 hover:text-sky-600 dark:hover:text-sky-400 transition-colors duration-200">Home</a>
+                    <a href="#about" class="nav-link text-gray-600 dark:text-gray-300 hover:text-sky-600 dark:hover:text-sky-400 transition-colors duration-200">About</a>
+                    <a href="#services" class="nav-link text-gray-600 dark:text-gray-300 hover:text-sky-600 dark:hover:text-sky-400 transition-colors duration-200">Services</a>
+                    <a href="#blog" class="nav-link text-gray-600 dark:text-gray-300 hover:text-sky-600 dark:hover:text-sky-400 transition-colors duration-200">Blog</a>
+                    <a href="#contact" class="nav-link text-gray-600 dark:text-gray-300 hover:text-sky-600 dark:hover:text-sky-400 transition-colors duration-200">Contact</a>
+                    
+                    <!-- Theme Toggle -->
+                    <button id="theme-toggle" class="p-2 rounded-lg bg-gray-100 dark:bg-slate-800 hover:bg-gray-200 dark:hover:bg-slate-700 transition-colors duration-200">
+                        <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                        </svg>
+                        <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="p-2 rounded-lg text-gray-600 dark:text-gray-300 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors duration-200">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden glass-card m-4 rounded-xl">
+            <div class="px-6 pt-4 pb-6 space-y-4">
+                <a href="#home" class="block text-gray-600 dark:text-gray-300 hover:text-sky-600 dark:hover:text-sky-400 transition-colors duration-200">Home</a>
+                <a href="#about" class="block text-gray-600 dark:text-gray-300 hover:text-sky-600 dark:hover:text-sky-400 transition-colors duration-200">About</a>
+                <a href="#services" class="block text-gray-600 dark:text-gray-300 hover:text-sky-600 dark:hover:text-sky-400 transition-colors duration-200">Services</a>
+                <a href="#blog" class="block text-gray-600 dark:text-gray-300 hover:text-sky-600 dark:hover:text-sky-400 transition-colors duration-200">Blog</a>
+                <a href="#contact" class="block text-gray-600 dark:text-gray-300 hover:text-sky-600 dark:hover:text-sky-400 transition-colors duration-200">Contact</a>
+                <button id="mobile-theme-toggle" class="flex items-center space-x-2 text-gray-600 dark:text-gray-300 hover:text-sky-600 dark:hover:text-sky-400 transition-colors duration-200">
+                    <span>Toggle Theme</span>
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-16">
+        <!-- @COMPONENT: HomePage -->
+        <!-- Home Section -->
+        <section id="home" class="min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+            <!-- Background decorative elements -->
+            <div class="absolute inset-0 overflow-hidden pointer-events-none">
+                <div class="absolute top-20 left-10 w-72 h-72 bg-sky-600 rounded-full mix-blend-multiply filter blur-xl opacity-10 animate-float"></div>
+                <div class="absolute top-40 right-20 w-96 h-96 bg-blue-500 rounded-full mix-blend-multiply filter blur-xl opacity-10 animate-float" style="animation-delay: 2s;"></div>
+                <div class="absolute bottom-20 left-1/3 w-80 h-80 bg-cyan-400 rounded-full mix-blend-multiply filter blur-xl opacity-10 animate-float" style="animation-delay: 4s;"></div>
+            </div>
+
+            <div class="max-w-7xl mx-auto text-center relative z-10">
+                <div class="animate-slide-up">
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-oswald font-bold mb-6 leading-tight">
+                        Turn Your Business Data into 
+                        <span class="text-gradient">Clear Next Steps</span>
+                    </h1>
+                    <p class="text-xl sm:text-2xl text-gray-600 dark:text-gray-300 mb-8 max-w-4xl mx-auto leading-relaxed">
+                        We help small businesses define KPIs, build simple dashboards, and get monthly insights you can act on.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
+                        <button class="gradient-bg text-white px-8 py-4 rounded-xl font-semibold text-lg hover:shadow-lg hover:scale-105 transition-all duration-300 hover-lift">
+                            Book a Free Consult
+                        </button>
+                        <button class="glass-card px-8 py-4 rounded-xl font-semibold text-lg text-sky-600 dark:text-sky-400 hover-lift">
+                            See Our Services
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Trust Cards -->
+                <div class="grid md:grid-cols-3 gap-8 mt-20 animate-fade-in">
+                    <div class="glass-card p-8 rounded-2xl hover-lift">
+                        <div class="w-16 h-16 gradient-bg rounded-xl flex items-center justify-center mx-auto mb-6">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-oswald font-semibold mb-4">Simple Setup</h3>
+                        <p class="text-gray-600 dark:text-gray-300">Quick implementation that works with your existing tools and processes.</p>
+                    </div>
+
+                    <div class="glass-card p-8 rounded-2xl hover-lift">
+                        <div class="w-16 h-16 gradient-bg rounded-xl flex items-center justify-center mx-auto mb-6">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-oswald font-semibold mb-4">Actionable KPIs</h3>
+                        <p class="text-gray-600 dark:text-gray-300">Metrics that actually matter to your business goals, not vanity numbers.</p>
+                    </div>
+
+                    <div class="glass-card p-8 rounded-2xl hover-lift">
+                        <div class="w-16 h-16 gradient-bg rounded-xl flex items-center justify-center mx-auto mb-6">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-oswald font-semibold mb-4">No Jargon</h3>
+                        <p class="text-gray-600 dark:text-gray-300">Clear explanations and practical insights you can understand and use.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: HomePage -->
+
+        <!-- @COMPONENT: AboutPage -->
+        <!-- About Section -->
+        <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50 dark:bg-slate-800/50">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl sm:text-4xl font-oswald font-bold mb-6">About RootCauseAnalyzers</h2>
+                    <div class="w-24 h-1 gradient-bg mx-auto rounded-full"></div>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="animate-slide-up">
+                        <div class="glass-card p-8 rounded-2xl">
+                            <p class="text-lg text-gray-600 dark:text-gray-300 leading-relaxed mb-6">
+                                RootCauseAnalyzers helps small and mid-sized businesses make sense of their data. We start by defining the right KPIs, then build clean dashboards, and follow up with monthly insights so owners can act with confidence.
+                            </p>
+                            <p class="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
+                                The focus is clarity, not complexity. We believe every business deserves actionable insights without the overwhelm of complicated analytics tools.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="animate-fade-in">
+                        <!-- Business impact visualization -->
+                        <div class="glass-card p-8 rounded-2xl">
+                            <h3 class="text-xl font-oswald font-semibold mb-6 text-center">Our Impact</h3>
+                            <div class="space-y-6">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-600 dark:text-gray-300">Small Businesses Served</span>
+                                    <span class="text-2xl font-bold text-sky-600">50+</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-600 dark:text-gray-300">Average KPI Improvement</span>
+                                    <span class="text-2xl font-bold text-sky-600">23%</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-600 dark:text-gray-300">Client Satisfaction</span>
+                                    <span class="text-2xl font-bold text-sky-600">98%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: AboutPage -->
+
+        <!-- @COMPONENT: ServicesPage -->
+        <!-- Services Section -->
+        <section id="services" class="py-20 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl sm:text-4xl font-oswald font-bold mb-6">Our Services</h2>
+                    <p class="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+                        Choose the right level of support for your business analytics needs
+                    </p>
+                    <div class="w-24 h-1 gradient-bg mx-auto rounded-full mt-6"></div>
+                </div>
+
+                <div class="grid lg:grid-cols-3 gap-8">
+                    <!-- Service 1 -->
+                    <div class="glass-card p-8 rounded-2xl hover-lift">
+                        <div class="text-center mb-6">
+                            <div class="w-16 h-16 gradient-bg rounded-xl flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-oswald font-semibold mb-2">Business Goals & KPI Definition</h3>
+                            <div class="text-sky-600 font-semibold mb-4">Hourly Consulting</div>
+                        </div>
+                        
+                        <p class="text-gray-600 dark:text-gray-300 mb-6">
+                            Short discovery session to align your business goals with the right KPIs. We help you prioritize what to measure and ignore the noise.
+                        </p>
+                        
+                        <div class="mb-6">
+                            <h4 class="font-semibold mb-2">Outcomes:</h4>
+                            <ul class="text-sm text-gray-600 dark:text-gray-300 space-y-1">
+                                <li>• Clear business objectives</li>
+                                <li>• 3-5 prioritized KPIs</li>
+                                <li>• Measurement strategy</li>
+                            </ul>
+                        </div>
+                        
+                        <button class="w-full gradient-bg text-white py-3 rounded-xl font-semibold hover:shadow-lg hover:scale-105 transition-all duration-300">
+                            Book a Consult
+                        </button>
+                    </div>
+
+                    <!-- Service 2 -->
+                    <div class="glass-card p-8 rounded-2xl hover-lift">
+                        <div class="text-center mb-6">
+                            <div class="w-16 h-16 gradient-bg rounded-xl flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-oswald font-semibold mb-2">Custom Dashboards</h3>
+                            <div class="text-sky-600 font-semibold mb-4">Project-Based</div>
+                        </div>
+                        
+                        <p class="text-gray-600 dark:text-gray-300 mb-6">
+                            Clean, visual dashboards in Power BI or Looker Studio. Includes filters, trend analysis, and step-by-step guidance for ongoing use.
+                        </p>
+                        
+                        <div class="mb-6">
+                            <h4 class="font-semibold mb-2">Outcomes:</h4>
+                            <ul class="text-sm text-gray-600 dark:text-gray-300 space-y-1">
+                                <li>• Interactive dashboard</li>
+                                <li>• Training documentation</li>
+                                <li>• Ongoing support setup</li>
+                            </ul>
+                        </div>
+                        
+                        <button class="w-full gradient-bg text-white py-3 rounded-xl font-semibold hover:shadow-lg hover:scale-105 transition-all duration-300">
+                            Book a Consult
+                        </button>
+                    </div>
+
+                    <!-- Service 3 -->
+                    <div class="glass-card p-8 rounded-2xl hover-lift">
+                        <div class="text-center mb-6">
+                            <div class="w-16 h-16 gradient-bg rounded-xl flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-oswald font-semibold mb-2">Monthly Insights Report</h3>
+                            <div class="text-sky-600 font-semibold mb-4">Subscription</div>
+                        </div>
+                        
+                        <p class="text-gray-600 dark:text-gray-300 mb-6">
+                            Monthly summary of what changed in your business metrics, plus 2-3 recommended actions to improve performance.
+                        </p>
+                        
+                        <div class="mb-6">
+                            <h4 class="font-semibold mb-2">Outcomes:</h4>
+                            <ul class="text-sm text-gray-600 dark:text-gray-300 space-y-1">
+                                <li>• Monthly insights report</li>
+                                <li>• Actionable recommendations</li>
+                                <li>• Trend analysis</li>
+                            </ul>
+                        </div>
+                        
+                        <button class="w-full gradient-bg text-white py-3 rounded-xl font-semibold hover:shadow-lg hover:scale-105 transition-all duration-300">
+                            Book a Consult
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: ServicesPage -->
+
+        <!-- @COMPONENT: BlogPage -->
+        <!-- Blog Section -->
+        <section id="blog" class="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50 dark:bg-slate-800/50">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl sm:text-4xl font-oswald font-bold mb-6">Insights & Resources</h2>
+                    <p class="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+                        Practical advice for turning your business data into actionable insights
+                    </p>
+                    <div class="w-24 h-1 gradient-bg mx-auto rounded-full mt-6"></div>
+                </div>
+
+                <div class="grid lg:grid-cols-3 gap-8">
+                    <!-- Main Blog Post -->
+                    <div class="lg:col-span-2">
+                        <article class="glass-card p-8 rounded-2xl hover-lift">
+                            <div class="mb-6">
+                                <h3 class="text-2xl font-oswald font-semibold mb-4">
+                                    Start with KPIs, Not Tools: A Simple Analytics Path for Small Businesses
+                                </h3>
+                                <div class="flex items-center text-sm text-gray-600 dark:text-gray-400 mb-4">
+                                    <span>By RootCauseAnalyzers</span>
+                                    <span class="mx-2">•</span>
+                                    <span data-bind="buildDate">December 2024</span>
+                                </div>
+                            </div>
+
+                            <div class="prose prose-lg max-w-none text-gray-600 dark:text-gray-300">
+                                <p class="mb-4">
+                                    Most small businesses already collect data—sales in Excel, website visits, POS exports—but still feel stuck. The problem usually isn't "not enough data." It's not knowing what to measure.
+                                </p>
+
+                                <p class="mb-4">
+                                    A simple way to get unstuck is to start with KPIs (Key Performance Indicators). Ask: What outcome am I trying to improve right now? For a café, that might be repeat customers. For a gym, it might be active memberships. Once you name the goal, you can pick 2–4 KPIs that show movement toward that goal.
+                                </p>
+
+                                <p class="mb-4">
+                                    After KPIs are clear, build a clean dashboard. Keep it simple: one page, readable charts, filters for date and category. If you can't explain a chart in one sentence, it's too busy.
+                                </p>
+
+                                <p class="mb-6">
+                                    Finally, add a monthly insights routine. Compare this month to last month, write down what changed, and list 2–3 actions. This short loop—KPIs → dashboard → monthly insights—beats complicated tools every time because it stays focused on outcomes, not noise.
+                                </p>
+
+                                <div class="glass-card p-6 rounded-xl bg-sky-50 dark:bg-sky-900/20 border border-sky-200 dark:border-sky-800">
+                                    <p class="text-sky-800 dark:text-sky-200 font-medium">
+                                        If you want help setting this up, we can define your KPIs, build the dashboard, and deliver a short monthly report with clear next steps.
+                                    </p>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Sidebar -->
+                    <div class="space-y-8">
+                        <!-- Getting Started Sidebar -->
+                        <div class="glass-card p-6 rounded-2xl">
+                            <h4 class="text-lg font-oswald font-semibold mb-4">Getting Started</h4>
+                            <div class="space-y-4">
+                                <div class="flex items-start space-x-3">
+                                    <div class="w-6 h-6 gradient-bg rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                                        <span class="text-white text-sm font-bold">1</span>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-semibold text-sm">Define KPIs</h5>
+                                        <p class="text-sm text-gray-600 dark:text-gray-400">Start with business goals and work backwards to metrics</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start space-x-3">
+                                    <div class="w-6 h-6 gradient-bg rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                                        <span class="text-white text-sm font-bold">2</span>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-semibold text-sm">Build Dashboard</h5>
+                                        <p class="text-sm text-gray-600 dark:text-gray-400">Create clean, simple visualizations</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start space-x-3">
+                                    <div class="w-6 h-6 gradient-bg rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                                        <span class="text-white text-sm font-bold">3</span>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-semibold text-sm">Review Monthly</h5>
+                                        <p class="text-sm text-gray-600 dark:text-gray-400">Regular analysis and actionable recommendations</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Posts -->
+                        <div class="glass-card p-6 rounded-2xl">
+                            <h4 class="text-lg font-oswald font-semibold mb-4">Recent Posts</h4>
+                            <div class="space-y-4">
+                                <div class="border-b border-gray-200 dark:border-gray-700 pb-4">
+                                    <h5 class="font-semibold text-sm mb-1">5 KPIs Every Retail Business Should Track</h5>
+                                    <p class="text-xs text-gray-600 dark:text-gray-400">Coming soon...</p>
+                                </div>
+                                <div class="border-b border-gray-200 dark:border-gray-700 pb-4">
+                                    <h5 class="font-semibold text-sm mb-1">Dashboard Design: Less is More</h5>
+                                    <p class="text-xs text-gray-600 dark:text-gray-400">Coming soon...</p>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold text-sm mb-1">Monthly Reporting Templates</h5>
+                                    <p class="text-xs text-gray-600 dark:text-gray-400">Coming soon...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: BlogPage -->
+
+        <!-- @COMPONENT: ContactPage -->
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl sm:text-4xl font-oswald font-bold mb-6">Get Started Today</h2>
+                    <p class="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                        Ready to turn your data into actionable insights? Let's discuss how we can help your business.
+                    </p>
+                    <div class="w-24 h-1 gradient-bg mx-auto rounded-full mt-6"></div>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-12">
+                    <!-- Contact Form -->
+                    <div class="glass-card p-8 rounded-2xl">
+                        <h3 class="text-xl font-oswald font-semibold mb-6">Send us a message</h3>
+                        <form id="contact-form" class="space-y-6">
+                            <div>
+                                <label for="name" class="block text-sm font-medium mb-2">Name *</label>
+                                <input type="text" id="name" name="name" required 
+                                       class="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-slate-800 text-neutral-900 dark:text-white focus:ring-2 focus:ring-sky-600 focus:border-transparent transition-colors duration-200">
+                                <div id="name-error" class="text-red-500 text-sm mt-1 hidden">Please enter your name</div>
+                            </div>
+
+                            <div>
+                                <label for="email" class="block text-sm font-medium mb-2">Email *</label>
+                                <input type="email" id="email" name="email" required 
+                                       class="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-slate-800 text-neutral-900 dark:text-white focus:ring-2 focus:ring-sky-600 focus:border-transparent transition-colors duration-200">
+                                <div id="email-error" class="text-red-500 text-sm mt-1 hidden">Please enter a valid email</div>
+                            </div>
+
+                            <div>
+                                <label for="business" class="block text-sm font-medium mb-2">Business Name</label>
+                                <input type="text" id="business" name="business" 
+                                       class="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-slate-800 text-neutral-900 dark:text-white focus:ring-2 focus:ring-sky-600 focus:border-transparent transition-colors duration-200">
+                            </div>
+
+                            <div>
+                                <label for="service" class="block text-sm font-medium mb-2">Service Interest</label>
+                                <select id="service" name="service" 
+                                        class="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-slate-800 text-neutral-900 dark:text-white focus:ring-2 focus:ring-sky-600 focus:border-transparent transition-colors duration-200">
+                                    <option value="">Select a service...</option>
+                                    <option value="kpi-definition">KPI Definition</option>
+                                    <option value="custom-dashboards">Custom Dashboards</option>
+                                    <option value="monthly-insights">Monthly Insights</option>
+                                    <option value="general-inquiry">General Inquiry</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="message" class="block text-sm font-medium mb-2">Message *</label>
+                                <textarea id="message" name="message" rows="4" required 
+                                          class="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-slate-800 text-neutral-900 dark:text-white focus:ring-2 focus:ring-sky-600 focus:border-transparent transition-colors duration-200"
+                                          placeholder="Tell us about your business and analytics needs..."></textarea>
+                                <div id="message-error" class="text-red-500 text-sm mt-1 hidden">Please enter your message</div>
+                            </div>
+
+                            <button type="submit" 
+                                    class="w-full gradient-bg text-white py-4 rounded-xl font-semibold text-lg hover:shadow-lg hover:scale-105 transition-all duration-300">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Contact Information -->
+                    <div class="space-y-8">
+                        <div class="glass-card p-8 rounded-2xl">
+                            <h3 class="text-xl font-oswald font-semibold mb-6">Contact Information</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-10 h-10 gradient-bg rounded-lg flex items-center justify-center">
+                                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium">Email</p>
+                                        <p class="text-gray-600 dark:text-gray-300">hello@rootcauseanalyzers.com</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-10 h-10 gradient-bg rounded-lg flex items-center justify-center">
+                                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium">Location</p>
+                                        <p class="text-gray-600 dark:text-gray-300">Ontario, Canada</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-10 h-10 gradient-bg rounded-lg flex items-center justify-center">
+                                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium">Response Time</p>
+                                        <p class="text-gray-600 dark:text-gray-300">Within 24 hours</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pricing Models -->
+                        <div class="glass-card p-8 rounded-2xl">
+                            <h3 class="text-xl font-oswald font-semibold mb-6">Pricing Models</h3>
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600 dark:text-gray-300">Hourly Consulting</span>
+                                    <span class="font-semibold text-sky-600">$150/hr</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600 dark:text-gray-300">Dashboard Projects</span>
+                                    <span class="font-semibold text-sky-600">$2,500+</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600 dark:text-gray-300">Monthly Reports</span>
+                                    <span class="font-semibold text-sky-600">$500/mo</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: ContactPage -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-neutral-900 dark:bg-slate-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <!-- Logo and description -->
+                <div class="md:col-span-2">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 flex items-center justify-center">
+                            <svg viewBox="0 0 40 40" class="w-8 h-8 text-sky-400" fill="currentColor">
+                                <circle cx="16" cy="16" r="8" stroke="currentColor" stroke-width="2" fill="none"/>
+                                <path d="m21.5 21.5 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M12 18 L14 16 L16 17 L18 14" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="12" cy="18" r="1" fill="currentColor"/>
+                                <circle cx="14" cy="16" r="1" fill="currentColor"/>
+                                <circle cx="16" cy="17" r="1" fill="currentColor"/>
+                                <circle cx="18" cy="14" r="1" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <div class="font-oswald font-bold text-xl">RootCauseAnalyzers</div>
+                    </div>
+                    <p class="text-gray-300 mb-4 max-w-md">
+                        Practical Data Analytics for Small Businesses. We help you turn data into clear next steps.
+                    </p>
+                    <p class="text-sm text-gray-400">
+                        Ontario, Canada | hello@rootcauseanalyzers.com
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-oswald font-semibold mb-4">Quick Links</h4>
+                    <div class="space-y-2">
+                        <a href="#home" class="block text-gray-300 hover:text-sky-400 transition-colors duration-200">Home</a>
+                        <a href="#about" class="block text-gray-300 hover:text-sky-400 transition-colors duration-200">About</a>
+                        <a href="#services" class="block text-gray-300 hover:text-sky-400 transition-colors duration-200">Services</a>
+                        <a href="#blog" class="block text-gray-300 hover:text-sky-400 transition-colors duration-200">Blog</a>
+                        <a href="#contact" class="block text-gray-300 hover:text-sky-400 transition-colors duration-200">Contact</a>
+                    </div>
+                </div>
+
+                <!-- Services -->
+                <div>
+                    <h4 class="font-oswald font-semibold mb-4">Services</h4>
+                    <div class="space-y-2">
+                        <a href="#services" class="block text-gray-300 hover:text-sky-400 transition-colors duration-200">KPI Definition</a>
+                        <a href="#services" class="block text-gray-300 hover:text-sky-400 transition-colors duration-200">Custom Dashboards</a>
+                        <a href="#services" class="block text-gray-300 hover:text-sky-400 transition-colors duration-200">Monthly Insights</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center">
+                <p class="text-gray-400">
+                    © 2024 RootCauseAnalyzers. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function() {
+            // Theme toggle functionality
+            const themeToggle = document.getElementById('theme-toggle');
+            const mobileThemeToggle = document.getElementById('mobile-theme-toggle');
+            const darkIcon = document.getElementById('theme-toggle-dark-icon');
+            const lightIcon = document.getElementById('theme-toggle-light-icon');
+            
+            // Check for saved theme or default to light mode
+            const currentTheme = localStorage.getItem('theme') || 'light';
+            
+            if (currentTheme === 'dark') {
+                document.documentElement.classList.add('dark');
+                darkIcon.classList.add('hidden');
+                lightIcon.classList.remove('hidden');
+            } else {
+                document.documentElement.classList.remove('dark');
+                darkIcon.classList.remove('hidden');
+                lightIcon.classList.add('hidden');
+            }
+
+            function toggleTheme() {
+                document.documentElement.classList.toggle('dark');
+                
+                if (document.documentElement.classList.contains('dark')) {
+                    localStorage.setItem('theme', 'dark');
+                    darkIcon.classList.add('hidden');
+                    lightIcon.classList.remove('hidden');
+                } else {
+                    localStorage.setItem('theme', 'light');
+                    darkIcon.classList.remove('hidden');
+                    lightIcon.classList.add('hidden');
+                }
+            }
+
+            themeToggle.addEventListener('click', toggleTheme);
+            mobileThemeToggle.addEventListener('click', toggleTheme);
+
+            // Mobile menu toggle
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            mobileMenuButton.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                        // Close mobile menu if open
+                        mobileMenu.classList.add('hidden');
+                    }
+                });
+            });
+
+            // Contact form validation
+            const contactForm = document.getElementById('contact-form');
+            
+            function showError(fieldId, message) {
+                const errorElement = document.getElementById(fieldId + '-error');
+                errorElement.textContent = message;
+                errorElement.classList.remove('hidden');
+                document.getElementById(fieldId).classList.add('border-red-500');
+            }
+
+            function hideError(fieldId) {
+                const errorElement = document.getElementById(fieldId + '-error');
+                errorElement.classList.add('hidden');
+                document.getElementById(fieldId).classList.remove('border-red-500');
+            }
+
+            function validateEmail(email) {
+                const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return re.test(email);
+            }
+
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                let isValid = true;
+                
+                // Clear previous errors
+                ['name', 'email', 'message'].forEach(field => hideError(field));
+                
+                // Validate name
+                const name = document.getElementById('name').value.trim();
+                if (!name) {
+                    showError('name', 'Please enter your name');
+                    isValid = false;
+                }
+                
+                // Validate email
+                const email = document.getElementById('email').value.trim();
+                if (!email) {
+                    showError('email', 'Please enter your email');
+                    isValid = false;
+                } else if (!validateEmail(email)) {
+                    showError('email', 'Please enter a valid email address');
+                    isValid = false;
+                }
+                
+                // Validate message
+                const message = document.getElementById('message').value.trim();
+                if (!message) {
+                    showError('message', 'Please enter your message');
+                    isValid = false;
+                }
+                
+                if (isValid) {
+                    // TODO: Implement form submission logic
+                    alert('Thank you for your message! We\'ll get back to you within 24 hours.');
+                    contactForm.reset();
+                }
+            });
+
+            // Add real-time validation
+            ['name', 'email', 'message'].forEach(fieldId => {
+                document.getElementById(fieldId).addEventListener('input', function() {
+                    if (this.value.trim()) {
+                        hideError(fieldId);
+                    }
+                });
+            });
+
+            document.getElementById('email').addEventListener('input', function() {
+                if (this.value.trim() && validateEmail(this.value.trim())) {
+                    hideError('email');
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
